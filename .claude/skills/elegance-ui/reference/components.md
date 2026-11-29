@@ -2269,6 +2269,7 @@ App::new() -> App                       // panics on ABI mismatch or startup fai
 fn window(&self, desc: WindowDesc, content: impl IntoView + 'static) -> &Self
 fn menu_bar(&self, menus: Vec<MenuBarItem>) -> &Self
 fn on_error(&self, handler: impl FnMut(&AppError) -> ErrorAction + 'static) -> &Self
+fn inspector(&self, enabled: bool) -> &Self   // false: F12 is an ordinary key; not while the app runs (panics)
 fn run(&self) -> Result<ExitCode, Error>
 fn run_code(&self) -> Result<i32, Error>
 fn quit(&self)
