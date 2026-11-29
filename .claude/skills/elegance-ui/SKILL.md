@@ -151,7 +151,7 @@ fn main() -> Result<std::process::ExitCode, Error> {
   and `.transition(..)`. Rust has no default arguments: `Animation::spring(response, damping_fraction)`.
 - **App/window lifecycle:** one `App` per process; `App::new().window(WindowDesc::new(title).size(w, h), Component).run()`
   returns when the last window closes (`Result<ExitCode, Error>`). `on_error(|e| ..)` decides what happens when your code
-  panics (default: logged, app continues). Press F12 in any window for the inspector.
+  panics (default: logged, app continues). Press F12 in any window for the inspector (unless the app switched it off with `App::inspector(false)`).
 - **Threads:** all code (bodies, handlers, effects, timers, callbacks) runs on the UI thread. State is `!Send`. Do slow work
   on another thread and return plain data with `post_to_ui_thread(move || ..)` (`Send + 'static`). Elegance has no
   networking API; use any Rust HTTP crate.

@@ -471,6 +471,17 @@ impl App {
         Ok(code)
     }
 
+    /// Sets whether the inspector, the developer tool that F12 opens, may open in the app's
+    /// windows. It is true until this says otherwise, and the setting holds for every run of the app.
+    /// With `false`, F12 doesn't open the inspector: it is an ordinary key, which reaches the
+    /// key handlers and menu shortcuts. In a build of the Elegance library without the inspector
+    /// this has no effect. Call it on the UI thread, outside the run: while the app runs it is a
+    /// usage error, which panics like those of the other methods.
+    pub fn inspector(&self, enabled: bool) -> &Self {
+        crate::error::ffi!(sys::elg_app_inspector(self.ptr(), i32::from(enabled)));
+        self
+    }
+
     /// Makes `run` return after the current event. UI thread.
     pub fn quit(&self) {
         crate::error::ffi!(sys::elg_app_quit(self.ptr()));

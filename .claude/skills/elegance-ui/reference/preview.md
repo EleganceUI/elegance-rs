@@ -153,7 +153,7 @@ is the visual loop. Otherwise tell the user what was verified (type-check, modul
 
 ## Debugging a running window
 
-- F12 opens the inspector (tree with sizes, selected view's offered size/fonts/colors, pick mode, frame stats). Needs a window.
+- F12 opens the inspector (unless the app set `App::inspector(false)`; then F12 is an ordinary key) (tree with sizes, selected view's offered size/fonts/colors, pick mode, frame stats). Needs a window.
 - Env vars documented in `guides/debugging.mdx`: `ELG_SHOW_DAMAGE=1` (tint redrawn regions magenta), `ELG_FULL_REDRAW=1`
   (always redraw everything). Inconsistency: I found neither name in the C++ sources or design.md (grepped
   `/workspaces/mikros/elegance`), so treat them as documented but unverified in code.

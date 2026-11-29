@@ -1,5 +1,5 @@
 // API that mirrors Elegance's C++ API (include/elg/*.h): built for real where that needs no App,
-// type-checked otherwise.
+// type-checked otherwise. The inspector test at the end makes an App, which needs no display or GPU.
 
 #![allow(dead_code)]
 
@@ -288,4 +288,11 @@ fn grid_track_lengths_include_the_spacing_between_tracks() {
 fn gpu_images_know_their_origin() {
     assert!(!GpuImage::new(4, 4, GpuImageOrigin::TopLeft).unwrap().flipped());
     assert!(GpuImage::new(4, 4, GpuImageOrigin::BottomLeft).unwrap().flipped());
+}
+
+#[test]
+fn the_inspector_can_be_switched_off_and_on_before_the_app_runs() {
+    // C++ App::inspector(): a setting of the app, true until set.
+    let app = App::new();
+    app.inspector(false).inspector(true).inspector(false);
 }
