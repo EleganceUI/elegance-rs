@@ -2394,6 +2394,7 @@ fn close(&self);  fn minimize(&self);  fn toggle_maximized(&self)
 fn is_maximized(&self) -> bool;  fn is_active(&self) -> bool
 fn title_bar(&self) -> TitleBar
 fn system_controls_frame(&self) -> Rect
+fn on_presented(&self, callback: impl FnOnce(bool) + 'static)   // once, on the UI thread, between events; true = submitted for presentation, not proof it is on the screen
 ```
 The window a view is in, from `Environment::<WindowKey>::new()`. Readers (`is_maximized`, `is_active`, `system_controls_frame`) are tracked reads, so reactive closures that call them rerun on change. Methods do nothing on the empty handle (default / outside any window / window closed). `close()` is like the system close button (app ends with the last window). `is_active`: window has keyboard focus. `system_controls_frame`: empty `Rect` where the system draws no controls over content. UI thread only. Clone the environment handle for each closure.
 
