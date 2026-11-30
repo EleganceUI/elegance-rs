@@ -296,3 +296,27 @@ fn the_inspector_can_be_switched_off_and_on_before_the_app_runs() {
     let app = App::new();
     app.inspector(false).inspector(true).inspector(false);
 }
+
+#[test]
+fn a_presented_callback_of_no_window_is_dropped_uncalled() {
+    // window.h: the empty handle, and any handle while no App runs, drop the callback without
+    // calling it and without an error.
+    use std::cell::Cell;
+    use std::rc::Rc;
+    struct Dropped(Rc<Cell<u32>>);
+    impl Drop for Dropped {
+        fn drop(&mut self) {
+            self.0.set(self.0.get() + 1);
+        }
+    }
+    let called = Rc::new(Cell::new(false));
+    let drops = Rc::new(Cell::new(0));
+    let guard = Dropped(drops.clone());
+    let seen = called.clone();
+    WindowHandle::none().on_presented(move |_| {
+        let _keep = &guard;
+        seen.set(true);
+    });
+    assert!(!called.get());
+    assert_eq!(drops.get(), 1, "the callback should have been dropped by Elegance");
+}

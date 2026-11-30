@@ -7,6 +7,7 @@ use elegance_sys as sys;
 use crate::app::TitleBar;
 use crate::dsl::ElgNew;
 use crate::error::ffi;
+use crate::ffi as cffi;
 use crate::geometry::Rect;
 use crate::view::{IntoView, View};
 
@@ -117,6 +118,35 @@ impl WindowHandle {
             return Rect::default();
         }
         Rect::from_c(ffi!(sys::elg_window_system_controls_frame(self.as_ptr())))
+    }
+    /// Asks to be told whether a frame of this window was presented. `callback` runs once, on
+    /// the UI thread, at the next turn between events once the outcome is known, and never inside
+    /// this call; it gets `true` if the frame was presented and `false` if not (for instance when
+    /// the window is hidden or minimized, or closed before the result was known).
+    ///
+    /// Which frame it is about is settled when the turn in which you ask ends: the latest frame
+    /// that is waiting to be drawn then, or the next one if the window has changes or a running
+    /// animation that no frame has drawn. A frame that changes nothing on the screen is passed
+    /// over, and a frame replaced before it is drawn shares the result of the one that replaces
+    /// it. Callbacks for one frame run in the order they were asked for, and each runs even when
+    /// another panics. The callbacks of a window that closes run at the next turn (with `false` when their
+    /// frame's result isn't known); those of a window still open when `App::run` returns are
+    /// dropped without running, as is the callback of the empty handle, of a window that has
+    /// closed, and of any handle while no app runs. That is no error. A panic in `callback` goes
+    /// to the app's error handler like those of other callbacks.
+    ///
+    /// No platform layer reports presentation yet: on every platform the result is `true` once
+    /// Elegance has submitted the frame for presentation, which doesn't mean that the frame is on
+    /// the screen. UI thread.
+    pub fn on_presented(&self, callback: impl FnOnce(bool) + 'static) {
+        let callback = std::cell::RefCell::new(Some(callback));
+        let closure = cffi::consumer::<i32, _>(move |presented| {
+            let callback = callback.borrow_mut().take();
+            if let Some(callback) = callback {
+                callback(presented != 0);
+            }
+        });
+        ffi!(sys::elg_window_on_presented(self.as_ptr(), closure));
     }
 }
 
