@@ -8,6 +8,7 @@ Colors, themes, light/dark, accent, fonts, icons, control styles, window materia
 - [Colors](#colors): [Color](#color), [Theme colors](#themecolor-and-colortokens), [Fixed vs semantic](#semantic-colors-vs-fixed-colors-guidance)
 - [Resolving colors reactively](#resolving-colors-reactively-prop-resolvecolor-resolvestyle-propfrom_env)
 - [Themes](#themes): [Theme](#theme), [ColorTokens](#colortokens), [BlurTokens / ThemeBlur](#blurtokens-and-themeblur), [custom theme](#how-to-build-a-custom-theme)
+- [Design tokens](#design-tokens)
 - [Light and dark](#light-and-dark-mode): [ColorScheme](#colorscheme), [follow system](#how-to-follow-system-light-dark-and-accent), [system_accent_color](#system_accent_color)
 - [Tint, foreground, font modifiers](#tint-foreground-style-font-modifiers)
 - [Default palettes](#default-palettes-themestandard)
@@ -192,6 +193,33 @@ let _ = elg! { VStack { Text("Root") }.theme(brand_theme()) };
 ```
 
 Apply once at the root of each window's content (a window's content is built once). Everything using `ThemeColor` (including built-in controls) follows. Set both `light` and `dark` for each token you change, or one scheme will keep the standard value.
+
+---
+
+## Design tokens
+
+Named values (colors, fills, opacities, lengths, font sizes, font weights, shadows) that Elegance's default design defines, e.g. `color.accent`, `spacing.8`, `font.weight.bold`, `shadow.card`. Each has a value for light and dark. Apps replace default tokens (same kind) or add their own (name starts with `app`, lowercase letters, digits, `_`, `.`, no empty parts).
+
+```rust
+let mut tokens = TokenSet::new();
+tokens
+    .color_pair("color.accent", Color::rgb(255, 0, 0), Color::rgb(0, 255, 0))   // light, dark
+    .length("app.gap", 6.0)                                                    // one value for both schemes
+    .fill("app.glow", &[FillLayer::new(Color::rgb(255, 255, 255))]);
+// Each method: name, value (or `_pair`: light, dark) -> &mut TokenSet; a refusal (bad name, another kind, value out of
+// range, name twice) panics with Elegance's usage error and leaves the set as it was.
+// kinds: color, fill (layers bottom to top), opacity, length, font_size, font_weight (100..=900), shadow (TokenShadow)
+
+let view = content.tokens(&tokens);                  // View::tokens: for the views below; the set is copied, nearest replacement wins
+env.set_tokens(&tokens);                             // EnvironmentValues::set_tokens: in an EnvironmentModifier
+
+let env = EnvironmentValues::current();              // in a body
+env.token_color("color.accent");                     // color or fill (a fill reads as one color)
+env.token_number("spacing.8");                       // opacity, length, font size
+env.token_font_weight("font.weight.bold");           // 100..=900
+env.token_shadow("shadow.card");                     // TokenShadow { x, y, blur, color, opacity }
+```
+Reads are tracked, follow the color scheme of the environment, and panic with the usage error for an unknown name, a token of another kind, or off the UI thread while an app runs. `TokenSet` is not `Send`.
 
 ---
 

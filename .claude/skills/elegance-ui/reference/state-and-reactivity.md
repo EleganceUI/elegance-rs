@@ -519,6 +519,9 @@ impl EnvironmentValues {
     pub fn theme(&self) -> Theme        pub fn foreground(&self) -> Color
     pub fn tint(&self) -> Color         pub fn is_disabled(&self) -> bool
     pub fn hover_delay(&self) -> HoverDelay    pub fn window(&self) -> WindowHandle
+    pub fn token_color(&self, name: &str) -> Color     pub fn token_number(&self, name: &str) -> f32   // design tokens, tracked; panic on a usage error
+    pub fn token_font_weight(&self, name: &str) -> i32 pub fn token_shadow(&self, name: &str) -> TokenShadow
+    pub fn set_tokens(&mut self, tokens: &TokenSet)    // inside an EnvironmentModifier (see theming-and-style.md, Design tokens)
 }
 pub trait EnvironmentModifier: 'static { fn apply(&self, values: &mut EnvironmentValues); }  // modifier.rs
 pub struct AsEnvironment<M>(pub M);                     // use: view.modifier(AsEnvironment(m))
