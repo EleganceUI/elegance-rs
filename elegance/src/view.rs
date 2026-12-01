@@ -1143,6 +1143,15 @@ pub trait ViewExt: IntoView + Sized {
         self.into_view()
             .modify(|v| unsafe { sys::elg_mod_theme(v, &t) })
     }
+    /// Replaces design tokens for the views inside: each token of `tokens` gets its value there,
+    /// every other token keeps the value it has outside, and the nearest replacement counts.
+    /// `tokens` is copied, so a set can be applied to many views. A token that an app added with
+    /// another kind than it has outside is a usage error when the views below are built, not at this
+    /// call.
+    fn tokens(self, tokens: &crate::tokens::TokenSet) -> View {
+        let set = std::mem::ManuallyDrop::new(tokens.clone());
+        self.into_view().modify(|v| unsafe { sys::elg_mod_tokens(v, set.as_ptr()) })
+    }
     /// Controls inside stop responding and look disabled, and event handlers and gestures inside
     /// are switched off (hover, tooltips and scrolling keep working).
     fn disabled(self, disabled: impl IntoProp<bool>) -> View {

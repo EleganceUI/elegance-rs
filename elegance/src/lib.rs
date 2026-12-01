@@ -92,6 +92,7 @@ pub mod shapes;
 pub mod styles;
 pub mod text;
 pub mod timer;
+pub mod tokens;
 pub mod view;
 pub mod views;
 pub mod window;
@@ -219,6 +220,7 @@ mod items {
     };
     pub use crate::text::{RunStyle, StyledText, Text, TextAlignment, TextRun, TextSpan};
     pub use crate::timer::{after, every, Timer};
+    pub use crate::tokens::{FillLayer, TokenSet, TokenShadow};
     pub use crate::view::{
         AccessibilityRole, AnchorOptions, AspectRatioOptions, BackdropOptions, BlendMode,
         BlurOptions, ColorFilter, Component, DecorationOptions, DropOptions, FloatingAlignment,
