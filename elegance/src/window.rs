@@ -95,6 +95,31 @@ impl WindowHandle {
     pub fn is_maximized(&self) -> bool {
         self.ptr.is_some() && ffi!(sys::elg_window_is_maximized(self.as_ptr()))
     }
+    /// Whether the window system last reported the window as fullscreen: `false` until it does,
+    /// and for popups, embedded UIs and windows that are gone. A tracked read.
+    pub fn is_fullscreen(&self) -> bool {
+        self.ptr.is_some() && ffi!(sys::elg_window_is_fullscreen(self.as_ptr()))
+    }
+    /// Asks the window system to make the window fullscreen. It never waits or fails: if the
+    /// window system refuses, [`WindowHandle::is_fullscreen`] stays `false`.
+    pub fn enter_fullscreen(&self) {
+        if self.ptr.is_some() {
+            ffi!(sys::elg_window_enter_fullscreen(self.as_ptr()));
+        }
+    }
+    /// Asks the window system to take the window out of fullscreen. The size it then has is the
+    /// window system's. Never waits or fails.
+    pub fn leave_fullscreen(&self) {
+        if self.ptr.is_some() {
+            ffi!(sys::elg_window_leave_fullscreen(self.as_ptr()));
+        }
+    }
+    /// Enters fullscreen if the window isn't in it, else leaves it.
+    pub fn toggle_fullscreen(&self) {
+        if self.ptr.is_some() {
+            ffi!(sys::elg_window_toggle_fullscreen(self.as_ptr()));
+        }
+    }
     pub fn is_active(&self) -> bool {
         self.ptr.is_some() && ffi!(sys::elg_window_is_active(self.as_ptr()))
     }
