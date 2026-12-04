@@ -78,7 +78,11 @@ pub struct WindowDesc {
     pub material: WindowMaterial,
     /// The whole window's opacity, 0...1.
     pub opacity: f32,
-    /// Covers the display it opens on, without a frame. width/height are its size after.
+    /// Asks to enter fullscreen once, when the window is created, and nothing else: covering the
+    /// display, without a frame, is up to the window system, as is the size the window has after it
+    /// leaves fullscreen (width/height make no promise about it). Later changes go through
+    /// [`crate::window::WindowHandle`]'s `enter_fullscreen`, `leave_fullscreen` and
+    /// `toggle_fullscreen`.
     pub fullscreen: bool,
 }
 

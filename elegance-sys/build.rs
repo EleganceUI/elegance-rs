@@ -48,6 +48,7 @@ const C_API_FILES: &[&str] = &[
     "ext.cpp",
     "platform.cpp",
     "styles.cpp",
+    "embed.cpp",
 ];
 
 fn main() {

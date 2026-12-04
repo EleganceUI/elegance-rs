@@ -40,6 +40,17 @@ fn an_empty_window_handle() {
 }
 
 #[test]
+fn an_empty_window_handle_is_not_fullscreen() {
+    // ELGSPEC-0051.R2/R3: the read is false and the requests do nothing without a window.
+    let handle = WindowHandle::none();
+    assert!(!handle.is_fullscreen());
+    handle.enter_fullscreen();
+    handle.toggle_fullscreen();
+    handle.leave_fullscreen();
+    assert!(!handle.is_fullscreen());
+}
+
+#[test]
 fn props_without_an_environment() {
     // prop.h: get() works for props that don't need an environment.
     assert_eq!(Prop::Value(2.0f32).try_get(), Some(2.0));
