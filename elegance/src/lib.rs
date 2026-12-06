@@ -68,6 +68,7 @@ pub mod color;
 pub mod desktop;
 pub mod dot;
 pub mod dsl;
+pub mod embed;
 pub mod environment;
 pub mod error;
 pub mod events;

@@ -169,6 +169,7 @@ mod tests {
             elg_layouts_ext,
             elg_layouts_platform,
             elg_layouts_styles,
+            elg_layouts_embed,
         ] {
             unsafe { layouts(Some(append), (&raw mut text).cast()) };
         }
